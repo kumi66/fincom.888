@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมรรถนะทางการเงิน (Financial Competency) | 19-22 ปี</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1E3A8A;
+            --primary-green: #059669;
+            --primary-gold: #D97706;
+            --light-bg: #F3F4F6;
+            --white: #FFFFFF;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: var(--white);
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-gold);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        header svg {
+            width: 80px;
+            height: 80px;
+            fill: var(--primary-gold);
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        header .age-badge {
+            display: inline-block;
+            background-color: var(--primary-gold);
+            color: var(--primary-blue);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        /* Financial Characteristics Card */
+        .highlight-card {
+            background-color: var(--white);
+            border-left: 6px solid var(--primary-gold);
+            padding: 2rem;
+            margin: -2rem auto 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .highlight-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* K-S-A Interactive Tabs */
+        .ksa-section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .ksa-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #E5E7EB;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(30, 58, 138, 0.1);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content ul {
+            list-style-type: none;
+        }
+
+        .tab-content li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+
+        .tab-content li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+            font-size: 1.5em;
+            line-height: 1;
+        }
+
+        /* Sub-competency Section (Accordion) */
+        .sub-comp-section {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-blue);
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background-color: rgba(5, 150, 105, 0.05);
+        }
+
+        .accordion-header .icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-item.active .accordion-header {
+            border-bottom: 1px solid #E5E7EB;
+            color: var(--primary-green);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #F9FAFB;
+        }
+
+        .accordion-content-inner {
+            padding: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .accordion-content-inner ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        .accordion-content-inner li {
+            margin-bottom: 8px;
+        }
+
+        /* Activity Ideas Section */
+        .activities-section {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .activity-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+            border-bottom-color: var(--primary-green);
+        }
+
+        .activity-card svg {
+            width: 60px;
+            height: 60px;
+            fill: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .activity-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .activity-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Key Message Banner */
+        .key-message {
+            background-color: var(--primary-gold);
+            color: var(--primary-blue);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            box-shadow: inset 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            header h2 { font-size: 1rem; }
+            .ksa-tabs { justify-content: center; }
+            .section-title { font-size: 1.5rem; }
+            .highlight-card { margin: -1rem auto 2rem; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <!-- Icon: Graduation cap with coin -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" opacity="0.5"/>
+                <circle cx="12" cy="11" r="4" fill="#D97706"/>
+                <path d="M12 8C10.34 8 9 9.34 9 11C9 12.66 10.34 14 12 14C13.66 14 15 12.66 15 11C15 9.34 13.66 8 12 8ZM12.5 12.5H11.5V12H11V11H12.5V10H11.5V9.5H12.5V10H13V11H11.5V12H12.5V12.5Z" fill="#1E3A8A"/>
+            </svg>
+            <h1>สมรรถนะทางการเงิน</h1>
+            <h2>Financial Competency Framework</h2>
+            <div class="age-badge">ช่วงวัย 19 - 22 ปี (ระดับอุดมศึกษา)</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Financial Characteristics Card -->
+        <div class="highlight-card">
+            <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                บริบทผู้เรียน: รอยต่อสู่ความเป็นผู้ใหญ่ (Transition to Adulthood)
+            </h3>
+            <p>ช่วงวัยที่สำคัญในการเตรียมความพร้อมเพื่อเปลี่ยนผ่านเข้าสู่โลกการทำงาน เป็นการสร้างรากฐานสำหรับการเป็นกลุ่มผู้มีรายได้ (Earner) เพื่อให้สามารถตัดสินใจทางการเงินด้วยตนเอง สร้างสมดุลระหว่างเป้าหมายปัจจุบันและอนาคต และนำไปสู่การมี <strong>สุขภาวะทางการเงินที่ดี (Financial Well-being) อย่างยั่งยืน</strong></p>
+        </div>
+
+        <!-- K-S-A Interactive Tabs -->
+        <section class="ksa-section">
+            <h2 class="section-title">องค์ประกอบของสมรรถนะ (K-S-A)</h2>
+            <div class="ksa-tabs">
+                <button class="tab-btn active" data-tab="knowledge">Knowledge (ความรู้)</button>
+                <button class="tab-btn" data-tab="skills">Skills (ทักษะ)</button>
+                <button class="tab-btn" data-tab="attitude">Attitude (ทัศนคติ)</button>
+            </div>
+
+            <div id="knowledge" class="tab-content active">
+                <ul>
+                    <li><strong>ระบบภาษีและสวัสดิการ:</strong> เข้าใจรายการหักจากเงินเดือน เช่น ประกันสังคม กองทุนสำรองเลี้ยงชีพ และภาษีเงินได้บุคคลธรรมดา</li>
+                    <li><strong>ระบบสินเชื่อ:</strong> รู้ปัจจัยที่ส่งผลต่อการอนุมัติสินเชื่อ เข้าใจเงื่อนไข ความเสี่ยง วิธีคิดดอกเบี้ย และรายละเอียดเครดิตบูโร</li>
+                    <li><strong>การลงทุนเบื้องต้น:</strong> เข้าใจความเสี่ยง สภาพคล่อง มูลค่าเงินตามเวลา และความแตกต่างของประกันชีวิตกับประกันวินาศภัย</li>
+                    <li><strong>กฎหมายและสิทธิ:</strong> รู้เท่าทันกฎหมายภัยทางการเงิน (การฟอกเงิน, บัญชีม้า), กฎหมาย PDPA และบทบาทของหน่วยงานกำกับดูแล (ธปท., ก.ล.ต., คปภ.)</li>
+                </ul>
+            </div>
+
+            <div id="skills" class="tab-content">
+                <ul>
+                    <li><strong>การวางแผนภาษี:</strong> มีสมรรถนะในการคำนวณและวางแผนยื่นภาษีเงินได้บุคคลธรรมดาอย่างถูกต้อง</li>
+                    <li><strong>การจัดทำงบดุล:</strong> สามารถจัดทำ "งบดุลส่วนบุคคล" เพื่อวิเคราะห์สถานะการเงิน และแยกแยะรายรับ-รายจ่ายระหว่างส่วนตัวกับธุรกิจ</li>
+                    <li><strong>การจัดการเครดิต:</strong> สามารถตรวจสอบ แก้ไขข้อมูลเครดิตบูโร และประเมินความเสี่ยงก่อนค้ำประกัน</li>
+                    <li><strong>การจัดการพอร์ตโฟลิโอ:</strong> สามารถติดตาม ปรับเปลี่ยนพอร์ตการลงทุนตามสถานการณ์และเป้าหมาย รวมถึงเลือกประกันภัยตามความจำเป็น</li>
+                </ul>
+            </div>
+
+            <div id="attitude" class="tab-content">
+                <ul>
+                    <li><strong>ความรอบคอบ:</strong> ตระหนักถึงภาระผูกพันและความเสี่ยงของการก่อหนี้ รวมถึงการเป็นผู้ค้ำประกันให้ผู้อื่น</li>
+                    <li><strong>การปกป้องตนเอง:</strong> เห็นความสำคัญของการปกป้องข้อมูลส่วนบุคคล (Privacy) และการเข้าถึงข้อมูลของตนเอง</li>
+                    <li><strong>การมองการณ์ไกล:</strong> มุ่งมั่นสร้างสมดุลทางการเงินระหว่างการใช้จ่ายในปัจจุบันและการออมเพื่ออนาคต</li>
+                    <li><strong>การเรียนรู้ตลอดชีวิต:</strong> พร้อมนำความรู้ทางเศรษฐกิจมาประยุกต์ใช้ในการวางแผนชีวิตที่เข้มข้นขึ้น</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Sub-competency Section (Accordion) -->
+        <section class="sub-comp-section">
+            <h2 class="section-title">เจาะลึกสมรรถนะย่อย</h2>
+            
+            <div class="accordion">
+                <!-- Item 1 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>1. การบริหารจัดการรายได้และภาษี</span>
+                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>เตรียมพร้อมรับมือกับการมีรายได้จริง ด้วยการทำความเข้าใจโครงสร้างรายได้และภาษีของวัยทำงาน</p>
+                            <ul>
+                                <li>เข้าใจรายการหักจากเงินเดือนภาคบังคับและสมัครใจ (ประกันสังคม, กองทุนสำรองเลี้ยงชีพ)</li>
+                                <li>สามารถคำนวณและวางแผนยื่นภาษีเงินได้บุคคลธรรมดาได้อย่างถูกต้อง</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>2. การจัดทำงบดุลและการจัดการหนี้สินซับซ้อน</span>
+                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>ยกระดับจากการออมเบื้องต้น สู่การบริหารจัดการฐานะทางการเงินเชิงระบบ</p>
+                            <ul>
+                                <li>สามารถจัดทำ <strong>"งบดุลส่วนบุคคล"</strong> เพื่อดูสถานะความมั่งคั่งที่แท้จริง</li>
+                                <li>แยกแยะกระเป๋าเงินส่วนตัวกับธุรกิจอย่างชัดเจน (กรณีประกอบอาชีพอิสระ/ค้าขาย)</li>
+                                <li>เข้าใจปัจจัยการอนุมัติสินเชื่อ เงื่อนไข และวิธีการคำนวณดอกเบี้ยเงินกู้</li>
+                                <li>รู้ผลกระทบของ <strong>เครดิตบูโร</strong> ต่อการขอกู้และค้ำประกัน พร้อมวิธีตรวจสอบ/แก้ไขข้อมูล</li>
+                                <li>เข้าใจความเสี่ยงและบทบาทของการเป็น <strong>ผู้ค้ำประกัน</strong> อย่างถี่ถ้วน</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>3. การลงทุนเชิงรุกและการจัดการความเสี่ยง</span>
+                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>คาดหวังสมรรถนะที่สูงกว่าการออมทั่วไป โดยมุ่งเน้นการต่อยอดเงินและป้องกันความเสี่ยง</p>
+                            <ul>
+                                <li>จัดพอร์ตการลงทุนโดยเข้าใจ ความเสี่ยง สภาพคล่อง และมูลค่าเงินตามเวลา</li>
+                                <li>สามารถติดตามและปรับเปลี่ยนพอร์ตการลงทุนตามสถานการณ์ตลาดและเป้าหมายชีวิต</li>
+                                <li>มีความรู้ด้านกฎหมายเพื่อป้องกันตนเองจากภัยทางการเงิน เช่น <strong>การฟอกเงิน และ บัญชีม้า</strong></li>
+                                <li>เลือกทำประกันภัยได้อย่างเหมาะสม โดยวิเคราะห์ความต่างระหว่าง ประกันชีวิต และ ประกันวินาศภัย</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <span>4. สิทธิ หน้าที่ และกฎหมายในยุคดิจิทัล</span>
+                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>การปฏิสัมพันธ์กับสถาบันการเงินและแพลตฟอร์มดิจิทัลอย่างปลอดภัยและรู้เท่าทัน</p>
+                            <ul>
+                                <li>เข้าใจบทบาทหน่วยงานกำกับดูแล <strong>(ธปท., ก.ล.ต., คปภ.)</strong> และช่องทางการร้องเรียนเมื่อถูกละเมิดสิทธิ</li>
+                                <li>ตระหนักถึงสิทธิตามกฎหมาย <strong>PDPA</strong> เข้าใจเหตุผลที่ผู้ให้บริการเก็บข้อมูล</li>
+                                <li>รู้จักการใช้สิทธิในการเข้าถึง ขอแก้ไข หรือลบข้อมูลส่วนบุคคลของตนเอง</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Ideas Section -->
+        <section class="activities-section">
+            <h2 class="section-title">การจัดการเรียนรู้เชิงประสบการณ์ (Experiential Learning)</h2>
+            <div class="activities-grid">
+                
+                <div class="activity-card">
+                    <!-- Icon: Document/Tax -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6C4.89 2 4 2.89 4 4V20C4 21.11 4.89 22 6 22H18C19.11 22 20 21.11 20 20V8L14 2ZM13 3.5L18.5 9H13V3.5ZM18 20H6V4H11V10H18V20ZM16 12H8V14H16V12ZM16 16H8V18H16V16Z"/>
+                    </svg>
+                    <h4>จำลองการยื่นภาษี</h4>
+                    <p>กิจกรรมคำนวณรายได้สมมติ การหักค่าใช้จ่าย ค่าลดหย่อน เพื่อฝึกการยื่นภาษีเงินได้บุคคลธรรมดาเสมือนจริง</p>
+                </div>
+
+                <div class="activity-card">
+                    <!-- Icon: Balance Scale -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L9 7H15L12 2ZM12 9C9.79 9 8 10.79 8 13C8 15.21 9.79 17 12 17C14.21 17 16 15.21 16 13C16 10.79 14.21 9 12 9ZM12 15C10.9 15 10 14.1 10 13C10 11.9 10.9 11 12 11C13.1 11 14 11.9 14 13C14 14.1 13.1 15 12 15ZM2 10V12H6V10H2ZM18 10V12H22V10H18ZM11 18H13V22H11V18Z"/>
+                        <path d="M4 14H6V22H4V14ZM18 14H20V22H18V14Z" opacity="0.3"/>
+                    </svg>
+                    <h4>จัดทำงบดุลส่วนบุคคล</h4>
+                    <p>โครงการประเมินสินทรัพย์และหนี้สินของตนเองในปัจจุบัน เพื่อเตรียมพร้อมสู่วัยทำงานและสร้างงบการเงินที่แข็งแกร่ง</p>
+                </div>
+
+                <div class="activity-card">
+                    <!-- Icon: Trending Up Chart -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 6L18.29 8.29L13.41 13.17L9.41 9.17L2 16.59L3.41 18L9.41 12L13.41 16L19.71 9.71L22 12V6H16Z"/>
+                    </svg>
+                    <h4>จำลองพอร์ตการลงทุน</h4>
+                    <p>Workshop จัดสรรเงินลงทุนจำลอง (Asset Allocation) ตามระดับความเสี่ยงและสถานการณ์ทางเศรษฐกิจที่กำหนด</p>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Key Message Banner -->
+    <div class="key-message">
+        "เตรียมพร้อมทักษะการเงินรอบด้าน สู่การเป็นผู้มีรายได้ (Earner) <br class="mobile-break"> ที่มีสุขภาวะทางการเงินที่ดีอย่างยั่งยืน"
+    </div>
+
+    <script>
+        // K-S-A Tabs Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Accordion Logic
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const content = item.querySelector('.accordion-content');
+                
+                // Check if currently active
+                const isActive = item.classList.contains('active');
+                
+                // Close all accordions
+                document.querySelectorAll('.accordion-item').forEach(accItem => {
+                    accItem.classList.remove('active');
+                    accItem.querySelector('.accordion-content').style.maxHeight = null;
+                });
+
+                // If it wasn't active, open it
+                if (!isActive) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                }
+            });
+        });
+        
+        // Mobile formatting helper
+        const updateMobileBreak = () => {
+            const breakTag = document.querySelector('.mobile-break');
+            if (window.innerWidth > 768) {
+                breakTag.style.display = 'none';
+            } else {
+                breakTag.style.display = 'block';
+            }
+        };
+        window.addEventListener('resize', updateMobileBreak);
+        updateMobileBreak();
+    </script>
+</body>
+</html>
